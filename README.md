@@ -64,6 +64,17 @@ $index = $names->findIndex(fn(string $name): bool => $name === 'Grace');
 
 Class names can be used as the declared type for object collections.
 
+## Updating method calls
+
+Use `ItemList::findItemIndex()` to find an item and `getSubList()` to copy
+a range. Use `Set::removeItems()` to subtract an iterable and `mergeWith()`
+to add its unique items. Both set operations change the receiving set.
+
+The previous names `binarySearch()`, `subList()`, `exceptWith()` and
+`unionWith()` are deprecated. They remain callable through 0.12.x and are
+scheduled for removal in 0.13.0. Update calls by hand. Custom `SetInterface`
+implementations can add the new methods before upgrading to 0.13.0.
+
 ## Contributing
 
 For contribution and pull request conventions, see [Commit and PR Guidelines](./docs/commit-and-pr-guidelines.md).

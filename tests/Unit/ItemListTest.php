@@ -181,3 +181,29 @@ it('rejects invalid array-style offsets and values', function () {
     ->and(fn() => $list[5] = 'baz')->toThrow(OutOfBoundsException::class)
     ->and(fn() => $list[] = 123)->toThrow(TypeError::class);
 });
+
+it('finds the same item by index with either name before and after a reordering', function () {
+  $list = new ItemList('integer', [1, 2, 3, 4]);
+
+  expect($list->findItemIndex(item: 2))->toBe(1)
+    ->and($list->binarySearch(item: 2))->toBe(1)
+    ->and($list->findItemIndex(item: 0))->toBe(-1);
+
+  $list[0] = 8;
+  expect($list->findItemIndex(item: 8))->toBe(0)
+    ->and($list->binarySearch(item: 8))->toBe(0)
+    ->and($list->findItemIndex(item: 1))->toBe(-1);
+});
+
+it('creates independent typed sublists with both method names', function () {
+  $list = new ItemList('integer', [1, 2, 3, 4]);
+  $slice = $list->getSubList(start: 1, length: 2);
+
+  expect($slice->toArray())->toBe([2, 3])
+    ->and($list->subList(start: 1, length: 2)->toArray())->toBe([2, 3])
+    ->and($list->getSubList(start: 2)->toArray())->toBe([3, 4])
+    ->and(fn () => $slice->add('x'))->toThrow(TypeError::class);
+
+  $slice->add(5);
+  expect($list->toArray())->toBe([1, 2, 3, 4]);
+});

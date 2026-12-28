@@ -46,12 +46,12 @@ class ItemList extends AbstractCollection implements ArrayAccess
   }
 
   /**
-   * Uses a binary search algorithm to locate a specific element in the list.
+   * Finds the index of an item. Uses binary search when the list is sorted.
    *
    * @param T $item The item to search for.
    * @return int The index of the item if found; otherwise, -1.
    */
-  public function binarySearch(mixed $item): int
+  public function findItemIndex(mixed $item): int
   {
     if (!$this->sortedForBinarySearch)
     {
@@ -83,6 +83,12 @@ class ItemList extends AbstractCollection implements ArrayAccess
     }
 
     return -1;
+  }
+
+  /** @deprecated Use findItemIndex() instead. Scheduled for removal in Assegai Collections 0.13.0. */
+  public function binarySearch(mixed $item): int
+  {
+    return $this->findItemIndex($item);
   }
 
   /**
@@ -306,12 +312,18 @@ class ItemList extends AbstractCollection implements ArrayAccess
    *
    * @param int $start The zero-based index at which to start the slice.
    * @param int|null $length The number of items in the slice.
-   * @return $this A new ItemList that contains the specified range of items from the original list.
+   * @return static A new list that contains the specified range of items.
    */
-  public function subList(int $start, ?int $length = null): static
+  public function getSubList(int $start, ?int $length = null): static
   {
     $length = $length ?? $this->count();
     return new static($this->type, array_slice($this->items, $start, $length));
+  }
+
+  /** @deprecated Use getSubList() instead. Scheduled for removal in Assegai Collections 0.13.0. */
+  public function subList(int $start, ?int $length = null): static
+  {
+    return $this->getSubList($start, $length);
   }
 
   public function offsetExists(mixed $offset): bool

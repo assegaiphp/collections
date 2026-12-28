@@ -87,3 +87,19 @@ describe('Set', function() {
     expect($restoredSet->toArray())->toBe([1, 2]);
   });
 });
+
+it('updates the same set with either form of the iterable operations', function () {
+  $set = new Set('integer', [1, 2, 3]);
+  $set->removeItems(other: new ArrayIterator([1, 9]));
+  expect($set->toArray())->toBe([2, 3]);
+
+  $set->unionWith(other: [3, 4]);
+  expect($set->toArray())->toBe([2, 3, 4]);
+
+  $set->exceptWith(other: [3, 9]);
+  expect($set->toArray())->toBe([2, 4]);
+
+  $set->mergeWith(other: new ArrayIterator([2, 5]));
+  expect($set->toArray())->toBe([2, 4, 5])
+    ->and(fn () => $set->mergeWith(['invalid']))->toThrow(TypeError::class);
+});

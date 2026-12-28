@@ -59,13 +59,21 @@ class Set extends AbstractCollection implements SetInterface
   }
 
   /**
-   * @inheritDoc
+   * Removes every item present in the supplied iterable.
+   *
+   * @param iterable<T> $other
    */
-  public function exceptWith(iterable $other): void
+  public function removeItems(iterable $other): void
   {
     foreach ($other as $item) {
       $this->remove($item);
     }
+  }
+
+  /** @deprecated Use removeItems() instead. Scheduled for removal in Assegai Collections 0.13.0. */
+  public function exceptWith(iterable $other): void
+  {
+    $this->removeItems($other);
   }
 
   /**
@@ -124,13 +132,21 @@ class Set extends AbstractCollection implements SetInterface
   }
 
   /**
-   * @inheritDoc
+   * Adds the items from the supplied iterable, keeping each value once.
+   *
+   * @param iterable<T> $other
    */
-  public function unionWith(iterable $other): void
+  public function mergeWith(iterable $other): void
   {
     foreach ($other as $item) {
       $this->add($item);
     }
+  }
+
+  /** @deprecated Use mergeWith() instead. Scheduled for removal in Assegai Collections 0.13.0. */
+  public function unionWith(iterable $other): void
+  {
+    $this->mergeWith($other);
   }
 
   /**
