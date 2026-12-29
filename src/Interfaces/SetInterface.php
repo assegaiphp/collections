@@ -2,6 +2,8 @@
 
 namespace Assegai\Collections\Interfaces;
 
+use Assegai\Collections\Set;
+
 /**
  * Represents a strongly typed set of items that can be accessed by index. Provides methods to search, sort, and
  * manipulate sets.
@@ -41,6 +43,7 @@ interface SetInterface extends CollectionInterface
    *
    * @param iterable $other The collection of items to remove from the set.
    * @return void
+   * @deprecated Use Set::removeItems() instead. Scheduled for removal in Assegai Collections 0.13.0.
    */
   public function exceptWith(iterable $other): void;
 
@@ -74,6 +77,7 @@ interface SetInterface extends CollectionInterface
    *
    * @param iterable $other The collection to compare to the current set.
    * @return void
+   * @deprecated Use Set::mergeWith() instead. Scheduled for removal in Assegai Collections 0.13.0.
    */
   public function unionWith(iterable $other): void;
 }
